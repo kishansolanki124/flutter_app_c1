@@ -5,4 +5,5 @@ abstract class AppRoutes {
   static const forgotPassword = '/forgot-password';
   static const verifyOtp = '/verify-otp';
   static const resetPassword = '/reset-password';
+  static const settings = '/settings';
 }

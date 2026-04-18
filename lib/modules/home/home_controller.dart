@@ -10,6 +10,8 @@ class HomeController extends GetxController {
 
   void goToProfile() => Get.toNamed(AppRoutes.profile);
 
+  void goToSettings() => Get.toNamed(AppRoutes.settings);
+
   void logout() {
     Get.defaultDialog(
       title: 'Logout',

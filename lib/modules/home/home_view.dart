@@ -17,6 +17,10 @@ class HomeView extends GetView<HomeController> {
             onPressed: controller.goToProfile,
           ),
           IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: controller.goToSettings,
+          ),
+          IconButton(
             icon: const Icon(Icons.logout),
             onPressed: controller.logout,
           ),
