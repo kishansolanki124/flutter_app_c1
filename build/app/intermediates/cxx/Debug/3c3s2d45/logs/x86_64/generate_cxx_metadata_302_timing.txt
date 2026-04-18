@@ -1,0 +1,10 @@
+# C/C++ build system timings
+generate_cxx_metadata
+  execute-generate-process
+    [gap of 12ms]
+    exec-configure 2445ms
+    [gap of 14ms]
+  execute-generate-process completed in 2471ms
+  [gap of 33ms]
+generate_cxx_metadata completed in 2523ms
+
