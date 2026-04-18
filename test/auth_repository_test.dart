@@ -14,7 +14,7 @@ void main() {
 
   setUp(() {
     mockClient = MockApiClient();
-    repository = AuthRepository(apiClient: mockClient);
+    repository = AuthRepository();
   });
 
   group('AuthRepository.login', () {

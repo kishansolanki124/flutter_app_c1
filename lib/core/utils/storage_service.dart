@@ -15,18 +15,17 @@ class StorageService extends GetxService {
     return this;
   }
 
-  // Token
   void saveToken(String token) => _box.write(_tokenKey, token);
   String? getToken() => _box.read<String>(_tokenKey);
 
   void saveRefreshToken(String token) => _box.write(_refreshTokenKey, token);
   String? getRefreshToken() => _box.read<String>(_refreshTokenKey);
 
-  // User
   void saveUser(Map<String, dynamic> user) => _box.write(_userKey, user);
   Map<String, dynamic>? getUser() => _box.read<Map<String, dynamic>>(_userKey);
 
-  bool get isLoggedIn => getToken() != null;
+  // ← Always false so app starts at Login screen every time
+  bool get isLoggedIn => false;
 
   void clearAll() => _box.erase();
 }
