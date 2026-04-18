@@ -51,6 +51,12 @@ class AppTheme {
     ),
     elevatedButtonTheme: _elevatedButtonTheme(),
     listTileTheme: const ListTileThemeData(iconColor: primary),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      },
+    ),
   );
 
   // ── Dark Theme ───────────────────────────────────────────────────
@@ -83,6 +89,12 @@ class AppTheme {
     ),
     elevatedButtonTheme: _elevatedButtonTheme(),
     listTileTheme: const ListTileThemeData(iconColor: primary),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      },
+    ),
   );
 
   // ── Shared Widget Themes ─────────────────────────────────────────

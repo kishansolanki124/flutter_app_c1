@@ -8,7 +8,6 @@ class ThemeService extends GetxService {
 
   final _storage = StorageService.to;
 
-  // Reactive theme mode — UI rebuilds when this changes
   late final Rx<ThemeMode> themeMode;
 
   Future<ThemeService> init() async {
@@ -16,7 +15,6 @@ class ThemeService extends GetxService {
     return this;
   }
 
-  // ── Getters ───────────────────────────────────────────────────────
   bool get isLight => themeMode.value == ThemeMode.light;
   bool get isDark => themeMode.value == ThemeMode.dark;
   bool get isSystem => themeMode.value == ThemeMode.system;
@@ -43,11 +41,10 @@ class ThemeService extends GetxService {
     }
   }
 
-  // ── Setters ───────────────────────────────────────────────────────
   void setTheme(ThemeMode mode) {
     themeMode.value = mode;
-    Get.changeThemeMode(mode); // instantly changes app theme
-    _storage.saveThemeMode(mode); // persists across app restarts
+    Get.changeThemeMode(mode);
+    _storage.saveThemeMode(mode);
   }
 
   void setLight() => setTheme(ThemeMode.light);

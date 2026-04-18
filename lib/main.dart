@@ -13,12 +13,10 @@ import 'routes/app_routes.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Set environment here — change to .uat or .production for other builds
   EnvConfig.setEnvironment(Environment.development);
 
   await GetStorage.init();
 
-  // Register core services
   await Get.putAsync<StorageService>(() async => StorageService().init());
   await Get.putAsync<ThemeService>(() async => ThemeService().init());
   await Get.putAsync<AuthService>(() async => AuthService().init());
@@ -34,12 +32,14 @@ class EVChargingApp extends StatelessWidget {
     final isLoggedIn = Get.find<StorageService>().isLoggedIn;
     final themeService = Get.find<ThemeService>();
 
+    // ✅ No Obx wrapper — GetMaterialApp handles theme internally
     return GetMaterialApp(
       title: EnvConfig.appName,
       debugShowCheckedModeBanner: EnvConfig.isDebugMode,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeService.themeMode.value,
+      // initial value only
       initialRoute: isLoggedIn ? AppRoutes.home : AppRoutes.login,
       getPages: AppPages.routes,
       defaultTransition: Transition.cupertino,

@@ -13,19 +13,19 @@ class SettingsController extends GetxController {
 
   // Theme options list for the bottom sheet
   final themeOptions = [
-    _ThemeOption(
+    const _ThemeOption(
       label: 'Light',
       subtitle: 'Always use light theme',
       icon: Icons.light_mode,
       mode: ThemeMode.light,
     ),
-    _ThemeOption(
+    const _ThemeOption(
       label: 'Dark',
       subtitle: 'Always use dark theme',
       icon: Icons.dark_mode,
       mode: ThemeMode.dark,
     ),
-    _ThemeOption(
+    const _ThemeOption(
       label: 'System Default',
       subtitle: 'Follow device theme setting',
       icon: Icons.brightness_auto,
@@ -34,8 +34,11 @@ class SettingsController extends GetxController {
   ];
 
   void onThemeSelected(ThemeMode mode) {
-    _themeService.setTheme(mode);
-    Get.back(); // close bottom sheet
+    Get.back(); // close bottom sheet first
+    // Small delay so sheet close animation completes before theme switches
+    Future.delayed(const Duration(milliseconds: 150), () {
+      ThemeService.to.setTheme(mode);
+    });
   }
 
   void showThemePicker() {
